@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&display=swap");
 :root {
   --text: #6b6375;
   --text-h: #08060d;
@@ -120,37 +121,57 @@ code {
   background: var(--code-bg);
 }
 
-.pill {
-  display: inline-block;
-  padding: 4px 12px;
+.tag-dot {
+  width: 12px;
+  height: 12px;
+  position: relative;
+  border: 1.5px solid black;
+  border-radius: 50%; /* little dots :) */
+}
+
+.tag-tooltip {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #0f0f0d;
+  color:#fff;
   font-size: 12px;
-  font-weight: 600;
-  font-family: sans-serif;
+  font-family:Georgia, 'Times New Roman', Times, serif;
   line-height: 1;
-  border-radius: 9999px; /* pill shape for tags :) */
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s;
+}
+
+.tag-dot:hover .tag-tooltip,
+.tag-dot:focus-visible .tag-tooltip {
+  opacity: 1;
+  visibility: visible;
 }
 
 .blue {
-  background-color: #dbeafe;
-  color: #1e40af;
+  background-color: #3b82f6;
 }
 
 .yellow {
-  background-color: #dbeafe;
-  color: #635504;
+  background-color: #e7dc4f;
 }
 
 .green {
-  background-color: #dbeafe;
-  color: #03862a;
+  background-color: #0c8f3c;
 }
 
 .purple {
-  background-color: #dbeafe;
-  color: #5a0493;
+  background-color: #6c0086;
 }
 
 .tags {
+  justify-content: center;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -169,8 +190,8 @@ code {
   align-items: center;
   gap: 8px;
   padding: 6px;
-  background: var(--bg);
-  border: 1px solid var(--border);
+  background: #dbdcc5;
+  border: 1px solid black;
   border-radius: 8px;
   box-shadow: var(--shadow);
   transition: transform 0.15s;
@@ -178,9 +199,10 @@ code {
 
 .hobby-card-image {
   width: 100%;
-  aspect-ratio: 1/1;
+  aspect-ratio: 1/1.25;
   object-fit: cover;
   border-radius: 8px;
+  border: 1.5px solid black;
 }
 
 .hobby-card:hover {

@@ -3,18 +3,15 @@ import { type Hobby } from '../hobbies';
 import { TAGS } from "../tags";
 
 export default function HobbyItem({title, image, details, tags}: Hobby) {
-    const [open, setOpen] = useState(false);
     return (
         <div className = 'hobby-card'>
             <img src = {image} className = 'hobby-card-image'></img>
-                {open && (
-                <div>
-                    <p>{details}</p>
-                </div>
-                )}
-            <button onClick = {() =>setOpen(!open)}>{title}</button>
+            <p style = {{fontFamily: "IM Fell English SC", textTransform: 'uppercase', color: '#0f0f0d'}}>{title}</p>
             <div className = "tags">{tags.map((tag) => (
-                <p key={tag} className = {`pill ${TAGS[tag].color}`}>{tag}</p>
+                <span key={tag} className = {`tag-dot ${TAGS[tag].color}`}
+                tabIndex={0} role = "img" aria-label={tag}>
+                    <span className = "tag-tooltip">{tag}</span>
+                </span>
                 ))}
             </div>
             
