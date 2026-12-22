@@ -2,6 +2,7 @@ import { useState } from 'react';
 import HobbyItem from './components/HobbyItem';
 import './App.css';
 import {hobbies} from './hobbies'
+import heroImg from './assets/yearly_goals.jpg';
 
 function App() {
   const [count, setCount] = useState(0)
@@ -9,8 +10,8 @@ function App() {
   return (
     <>
       <section id="center">
-        <div className="hero">
-          <p>need to make a hero guy</p>
+        <div>
+          <img src = {heroImg} className="hero-img"></img>
           <h1>Hobby Menu 2027</h1>
         </div>
         <div className="hobby-grid">
