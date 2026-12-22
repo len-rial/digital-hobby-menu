@@ -1,9 +1,7 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import HobbyItem from './components/HobbyItem'
-import './App.css'
+import { useState } from 'react';
+import HobbyItem from './components/HobbyItem';
+import './App.css';
+import {hobbies} from './hobbies'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -13,10 +11,13 @@ function App() {
       <section id="center">
         <div className="hero">
           <p>need to make a hero guy</p>
-        </div>
-        <div>
           <h1>Hobby Menu 2027</h1>
-          <HobbyItem title="Crafts!"/>
+        </div>
+        <div className="hobby-grid">
+          {hobbies.map((hobby) => (
+            <HobbyItem key={hobby.title} title = {hobby.title}
+            details = {hobby.details} image = {hobby.image} tags = {hobby.tags}/>
+          ))}
         </div>
       </section>
 

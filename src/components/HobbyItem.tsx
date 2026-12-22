@@ -1,19 +1,23 @@
 import { useState } from "react";
-import hobbyImg from "../assets/coffee_cup.jpg" ;
+import { type Hobby } from '../hobbies';
+import { TAGS } from "../tags";
 
-export default function HobbyItem({title}: {title: string}) {
+export default function HobbyItem({title, image, details, tags}: Hobby) {
     const [open, setOpen] = useState(false);
     return (
-        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-            <img src = {hobbyImg}
-                style={{ width: '80%', height: 'auto'}}></img>
-            <button onClick = {() =>setOpen(!open)}>{title}</button>
-            <p className = "pill">social</p>
-            {open && (
+        <div className = 'hobby-card'>
+            <img src = {image} className = 'hobby-card-image'></img>
+                {open && (
                 <div>
-                    <p>Details of hobby</p>
+                    <p>{details}</p>
                 </div>
                 )}
+            <button onClick = {() =>setOpen(!open)}>{title}</button>
+            <div className = "tags">{tags.map((tag) => (
+                <p key={tag} className = {`pill ${TAGS[tag].color}`}>{tag}</p>
+                ))}
+            </div>
+            
         </div>
     )
 }
