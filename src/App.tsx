@@ -1,9 +1,7 @@
-import { useState } from 'react';
 import HobbyItem from './components/HobbyItem';
 import './App.css';
 import {hobbies} from './hobbies'
 import heroImg from './assets/yearly_goals.jpg';
-import {About, Home} from './components/navpages'
 
 function App() {
 

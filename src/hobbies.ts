@@ -5,7 +5,7 @@ import woodImg from "./assets/woodcarving.jpg"
 import crochetImg from "./assets/crochet.jpg"
 import birdImg from "./assets/bird_draw.jpg"
 import runImg from "./assets/running_shoes.jpg"
-import {TAGS, type Tag} from "./tags";
+import {type Tag} from "./tags";
 
 export type Hobby = {
     title: string;
