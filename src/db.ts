@@ -21,3 +21,13 @@ export async function getHobbies(): Promise<Hobby[]> {
         tags: JSON.parse(row.tags) as Tag[],
     }));
 }
+
+export type NewHobby = Pick<Hobby, "title" | "details" | "tags">;
+
+export async function addHobby(hobby: NewHobby): Promise<void> {
+    const db = await Database.load("sqlite:hobbies.db");
+    await db.execute(
+        "INSERT INTO hobbies (title, details, image, tags) VALUES ($1, $2, $3, $4)",
+        [hobby.title, hobby.details, "", JSON.stringify(hobby.tags)]
+    );
+}

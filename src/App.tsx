@@ -1,4 +1,5 @@
 import HobbyItem from './components/HobbyItem';
+import HobbyForm from './components/HobbyForm';
 import './App.css';
 import { useEffect, useState } from 'react';
 import { getHobbies } from './db';
@@ -16,6 +17,14 @@ function App() {
     .catch((err) => setError(String(err)));
   }, []);
 
+  async function refresh() {
+    try {
+      setHobbies(await getHobbies());
+    } catch (err) {
+      setError(String(err));
+    }
+  }
+
   return (
     <>
       <section id="center">
@@ -23,6 +32,7 @@ function App() {
           <img src = {heroImg} className="hero-img"></img>
           <h1>Hobby Menu 2027</h1>
         </div>
+        <HobbyForm onSaved={refresh} />
         <div className="hobby-grid">
           {error && <p>Couldn't load hobbies... {error}</p>}
           {!error && !hobbies && <p>Loading...</p>}
