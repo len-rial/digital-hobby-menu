@@ -1,0 +1,23 @@
+import Database from "@tauri-apps/plugin-sql";
+import { builtinImages, type Hobby } from "./hobbies";
+import type { Tag } from "./tags";
+
+type HobbyRow = {
+    id: number;
+    title: string;
+    details: string;
+    image: string;
+    tags: string;
+};
+
+export async function getHobbies(): Promise<Hobby[]> {
+    const db = await Database.load("sqlite:hobbies.db");
+    const rows = await db.select<HobbyRow[]>(
+        "SELECT id, title, details, image, tags FROM hobbies ORDER BY id"
+    );
+    return rows.map((row) => ({
+        ...row,
+        image: builtinImages[row.image],
+        tags: JSON.parse(row.tags) as Tag[],
+    }));
+}
