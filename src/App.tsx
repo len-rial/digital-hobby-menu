@@ -1,5 +1,5 @@
 import HobbyItem from './components/HobbyItem';
-import HobbyForm from './components/HobbyForm';
+import AddHobbyCard from './components/AddHobbyCard';
 import './App.css';
 import { useEffect, useState } from 'react';
 import { getHobbies } from './db';
@@ -32,13 +32,13 @@ function App() {
           <img src = {heroImg} className="hero-img"></img>
           <h1>Hobby Menu 2027</h1>
         </div>
-        <HobbyForm onSaved={refresh} />
         <div className="hobby-grid">
           {error && <p>Couldn't load hobbies... {error}</p>}
           {!error && !hobbies && <p>Loading...</p>}
           {hobbies?.map((hobby) => (
             <HobbyItem key={hobby.id} {...hobby} />
           ))}
+          {hobbies && <AddHobbyCard onSaved = {refresh} />}
         </div>
       </section>
 

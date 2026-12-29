@@ -215,3 +215,39 @@ button {
   font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
   border-radius: 8px;
 }
+
+.add-card {
+  margin: 0;
+  min-height: 300px;
+  justify-content: center;
+  border-style: dashed;
+  color: #0f0f0d;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.add-card-plus {
+  font-size: 64px;
+  line-height: 1;
+}
+
+.hobby-dialog {
+  width: 400px;
+  padding: 24px;
+  background: #dbdcc5;
+  color: #0f0f0d;
+  color-scheme: light;
+  border: 1.5px solid black;
+  border-radius: 8px;
+}
+
+.hobby-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.hobby-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
