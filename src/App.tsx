@@ -36,7 +36,7 @@ function App() {
           {error && <p>Couldn't load hobbies... {error}</p>}
           {!error && !hobbies && <p>Loading...</p>}
           {hobbies?.map((hobby) => (
-            <HobbyItem key={hobby.id} {...hobby} />
+            <HobbyItem key={hobby.id} {...hobby} onChanged={refresh} />
           ))}
           {hobbies && <AddHobbyCard onSaved = {refresh} />}
         </div>

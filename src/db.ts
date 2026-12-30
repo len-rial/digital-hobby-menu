@@ -3,6 +3,7 @@ import { builtinImages, type Hobby } from "./hobbies";
 import { convertFileSrc } from "@tauri-apps/api/core";
 import { appDataDir, join } from "@tauri-apps/api/path";
 import type { Tag } from "./tags";
+import { deletePhoto } from "./photos";
 
 type HobbyRow = {
     id: number;
@@ -28,6 +29,7 @@ export async function getHobbies(): Promise<Hobby[]> {
     return Promise.all(
         rows.map(async (row) => ({
         ...row,
+        imageFile: row.image,
         image: await imageUrl(row.image),
         tags: JSON.parse(row.tags) as Tag[],
     }))
@@ -42,4 +44,18 @@ export async function addHobby(hobby: NewHobby): Promise<void> {
         "INSERT INTO hobbies (title, details, image, tags) VALUES ($1, $2, $3, $4)",
         [hobby.title, hobby.details, hobby.image, JSON.stringify(hobby.tags)]
     );
+}
+
+export async function deleteHobby(hobby: Pick<Hobby, "id" | "imageFile">):
+Promise<void> {
+    const db = await Database.load("sqlite:hobbies.db");
+    await db.execute(
+        "DELETE FROM hobbies WHERE id = $1",
+        [hobby.id]
+    );
+    try {
+        await deletePhoto(hobby.imageFile);
+    } catch (err) {
+        console.warn("Couldn't delete the photo file!", err);
+    }
 }

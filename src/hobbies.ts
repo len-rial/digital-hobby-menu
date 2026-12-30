@@ -10,6 +10,7 @@ import {type Tag} from "./tags";
 export type Hobby = {
     title: string;
     image: string;
+    imageFile: string;
     details: string;
     id: number;
     tags: Tag[];

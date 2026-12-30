@@ -1,5 +1,5 @@
 import { open } from "@tauri-apps/plugin-dialog";
-import { BaseDirectory, copyFile, mkdir } from "@tauri-apps/plugin-fs";
+import { BaseDirectory, copyFile, mkdir, remove } from "@tauri-apps/plugin-fs";
 
 export async function pickPhoto(): Promise<string | null> {
     return open({
@@ -18,4 +18,11 @@ export async function savePhoto(path: string): Promise<string> {
         toPathBaseDir: BaseDirectory.AppData 
     });
     return filename;
+}
+
+export async function deletePhoto(filename: string):
+Promise<void> {
+    if (!filename || filename.startsWith("builtin:"))
+        return;
+    await remove(`images/${filename}`, { baseDir: BaseDirectory.AppData });
 }
