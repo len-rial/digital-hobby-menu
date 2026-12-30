@@ -251,3 +251,10 @@ button {
   gap: 12px;
   text-align: left;
 }
+
+.photo-preview {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+  }

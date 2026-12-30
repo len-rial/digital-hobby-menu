@@ -34,12 +34,12 @@ export async function getHobbies(): Promise<Hobby[]> {
     );
 }
 
-export type NewHobby = Pick<Hobby, "title" | "details" | "tags">;
+export type NewHobby = Pick<Hobby, "title" | "details" | "tags" | "image">;
 
 export async function addHobby(hobby: NewHobby): Promise<void> {
     const db = await Database.load("sqlite:hobbies.db");
     await db.execute(
         "INSERT INTO hobbies (title, details, image, tags) VALUES ($1, $2, $3, $4)",
-        [hobby.title, hobby.details, "", JSON.stringify(hobby.tags)]
+        [hobby.title, hobby.details, hobby.image, JSON.stringify(hobby.tags)]
     );
 }

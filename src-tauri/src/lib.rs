@@ -30,11 +30,16 @@ pub fn run() {
                     ('Drawing', 'Make something colorful.', 'builtin:draw',
                     '["creative"]');
                 "#,
-                kind: MigrationKind::Up,
+        kind: MigrationKind::Up,
     }];
     tauri::Builder::default()
-        .plugin(tauri_plugin_sql::Builder::default().add_migrations("sqlite:hobbies.db", migrations).build(),
-    )
+        .plugin(tauri_plugin_fs::init())
+        .plugin(tauri_plugin_dialog::init())
+        .plugin(
+            tauri_plugin_sql::Builder::default()
+                .add_migrations("sqlite:hobbies.db", migrations)
+                .build(),
+        )
         .setup(|app| {
             if cfg!(debug_assertions) {
                 app.handle().plugin(
