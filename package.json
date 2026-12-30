@@ -13,6 +13,7 @@
   "dependencies": {
     "@fontsource-variable/bitcount-grid-double": "^6.0.0",
     "@fontsource/im-fell-english-sc": "^6.0.0",
+    "@tauri-apps/api": "^2.13.0",
     "@tauri-apps/plugin-sql": "~2.7.0",
     "lucide-react": "^1.94.0",
     "react": "^19.3.1",

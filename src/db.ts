@@ -1,5 +1,7 @@
 import Database from "@tauri-apps/plugin-sql";
 import { builtinImages, type Hobby } from "./hobbies";
+import { convertFileSrc } from "@tauri-apps/api/core";
+import { appDataDir, join } from "@tauri-apps/api/path";
 import type { Tag } from "./tags";
 
 type HobbyRow = {
@@ -10,16 +12,26 @@ type HobbyRow = {
     tags: string;
 };
 
+async function imageUrl(image: string):
+Promise<string> {
+    if (!image) return "";
+    if (image.startsWith("builtin:")) return builtinImages[image];
+    return convertFileSrc(await join(await appDataDir(),
+        "images", image));
+}
+
 export async function getHobbies(): Promise<Hobby[]> {
     const db = await Database.load("sqlite:hobbies.db");
     const rows = await db.select<HobbyRow[]>(
         "SELECT id, title, details, image, tags FROM hobbies ORDER BY id"
     );
-    return rows.map((row) => ({
+    return Promise.all(
+        rows.map(async (row) => ({
         ...row,
-        image: builtinImages[row.image],
+        image: await imageUrl(row.image),
         tags: JSON.parse(row.tags) as Tag[],
-    }));
+    }))
+    );
 }
 
 export type NewHobby = Pick<Hobby, "title" | "details" | "tags">;
