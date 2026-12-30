@@ -1,13 +1,16 @@
 import {useState} from "react";
-import {addHobby} from "../db";
+import { addHobby, updateHobby } from "../db";
+import type { Hobby } from "../hobbies";
 import {TAGS, type Tag} from "../tags";
 import {pickPhoto, savePhoto} from "../photos";
 import { convertFileSrc } from "@tauri-apps/api/core";
 
-export default function HobbyForm({ onSaved }: { onSaved: () => void }) {
-    const [title, setTitle] = useState("");
-    const [details, setDetails] = useState("");
-    const [tags, setTags] = useState<Tag[]>([]);
+type Props = { hobby?: Hobby; onSaved: () => void };
+
+export default function HobbyForm({ hobby, onSaved }: Props) {
+    const [title, setTitle] = useState(hobby?.title ?? "");
+    const [details, setDetails] = useState(hobby?.details ?? "");
+    const [tags, setTags] = useState<Tag[]>(hobby?.tags ?? []);
     const [error, setError] = useState<string | null>(null);
     const [photo, setPhoto] = useState<string | null>(null);
 
@@ -27,18 +30,21 @@ export default function HobbyForm({ onSaved }: { onSaved: () => void }) {
     async function save() {
         if (!title.trim()) return;
         try {
-            const image = photo ? await savePhoto(photo) : "";
-            await addHobby({ title: title.trim(), details: details.trim(), tags, image });
-            setTitle("");
-            setDetails("");
-            setTags([]);
-            setError(null);
+            const image = photo ? await savePhoto(photo) : hobby?.imageFile ?? "";
+            
+            const values = {title: title.trim(), 
+                details: details.trim(), 
+                tags, 
+                image };
+            if (hobby) await updateHobby(hobby, values);
+            else await addHobby(values);
             onSaved();
         } catch (err) {
             setError(String(err));
         }
     }
 
+    const preview = photo ? convertFileSrc(photo) : hobby?.image;
     return (
         <form className="hobby-form" onSubmit={(e) => {e.preventDefault(); save(); }}>
             <label>
@@ -58,8 +64,8 @@ export default function HobbyForm({ onSaved }: { onSaved: () => void }) {
                 </label>
             ))}
             <button type="button" onClick={choosePhoto}>Choose a photo!</button>
-            {photo && <img src={convertFileSrc(photo)} alt="preview" className= "photo-preview"/>}
-            <button type="submit">Add a hobby</button>
+            {preview && <img src={preview} alt="preview" className= "photo-preview"/>}
+            <button type="submit">{hobby ? "Save changes" : "Add a hobby"}</button>
             {error && <p>Couldn't save: {error}</p>}
         </form>
     );

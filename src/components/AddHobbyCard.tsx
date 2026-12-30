@@ -1,36 +1,17 @@
-import { useRef, useState } from "react";
-import HobbyForm from "./HobbyForm";
+import { useState } from "react";
+import HobbyDialog from "./HobbyDialog";
 
 export default function AddHobbyCard({ onSaved }: { onSaved: () =>
-    void }) {
-        const dialogRef = useRef<HTMLDialogElement>(null);
-        const [formKey, setFormKey] = useState(0);
-    
-
-    function handleSaved() {
-        dialogRef.current?.close();
-        onSaved();
-    }
-
+void }) {
+    const [open, setOpen] = useState(false);
     return (
         <>
-        <button
-            type="button"
-            className="hobby-card add-card"
-            onClick={() => dialogRef.current?.showModal()}
-            >
-                <span className="add-card-plus" aria-hidden="true">+</span>
+            <button type="button" className="hobby-card add-card" onClick={() => setOpen(true)}>
+                <span className="add-card-plus"
+                aria-hidden="true">+</span>
                 Add a hobby
             </button>
-            
-            <dialog ref={dialogRef} className="hobby-dialog"
-            aria-label="Add the hobby to the list"
-            onClose={() => setFormKey(formKey + 1)}>
-                <HobbyForm key = {formKey} onSaved={handleSaved} />
-                <button
-                    type="button"
-                    onClick={() => dialogRef.current?.close()}>Cancel</button>
-            </dialog>
-            </>
+            {open && <HobbyDialog onClose={() => setOpen(false)} onSaved={onSaved} />}
+        </>
     );
 }

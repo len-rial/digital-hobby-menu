@@ -59,3 +59,15 @@ Promise<void> {
         console.warn("Couldn't delete the photo file!", err);
     }
 }
+
+export async function updateHobby(old: Hobby, changes: NewHobby): Promise<void> {
+    const db = await Database.load("sqlite:hobbies.db");
+    await db.execute("UPDATE hobbies SET title = $1, details = $2, image = $3, tags = $4 WHERE id = $5", 
+        [changes.title, changes.details, changes.image, JSON.stringify(changes.tags), old.id]);
+    if (changes.image === old.imageFile) return;
+    try {
+        await deletePhoto(old.imageFile);
+    } catch (err) {
+        console.warn("Couldn't delete old photo file.", err);
+    }
+}
