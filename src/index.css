@@ -258,3 +258,14 @@ button {
     object-fit: cover;
     border-radius: 8px;
   }
+
+.card-actions {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.hobby-card:hover .card-actions,
+.hobby-card:focus-within .card-actions {
+  opacity: 1;
+}
+

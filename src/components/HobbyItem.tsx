@@ -34,7 +34,7 @@ export default function HobbyItem({onChanged, ...hobby }: Props) {
             ? <img src={image} className="hobby-card-image" />
             : <div className="hobby-card-image" />}
             <p style = {{fontFamily: "IM Fell English SC", textTransform: 'uppercase', color: '#0f0f0d'}}>{title}</p>
-            <div>
+            <div className="card-actions">
                 <button type="button" onClick={handleDelete} aria-label={`Delete ${title}`}>
                     <Trash2 size={16} />
                 </button>
