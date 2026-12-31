@@ -4,6 +4,10 @@ import type { Hobby } from "../hobbies";
 
 type Props = { hobby: Hobby; onClose: () => void; onEdit: () => void };
 
+function formatDate(utc: string) {
+    return new Date(utc.replace(" ", "T") + "Z").toLocaleDateString();
+}
+
 export default function PunchCardDialog({ hobby, onClose, onEdit }: Props) {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const [punches, setPunches] = useState<Punch[] | null>(null);
@@ -24,6 +28,8 @@ export default function PunchCardDialog({ hobby, onClose, onEdit }: Props) {
     const lastPunch = current.at(-1);
     const full = current.length >= hobby.punchGoal;
     const finished = cardNumber - 1 + (full ? 1: 0);
+    const completed = Array.from({ length: finished }, (_, i) =>
+        punches?.filter((p) => p.cardNumber === i + 1).at(-1));
 
     async function change(action: () => Promise<void>) {
         try {
@@ -59,7 +65,17 @@ export default function PunchCardDialog({ hobby, onClose, onEdit }: Props) {
                     ))}
                     </div>
                     <p>Card {cardNumber}: {current.length} of {hobby.punchGoal}</p>
-                    {finished > 0 && <p>Cards finished: {finished}</p>}
+                    {finished > 0 && (
+                        <>
+                        <p>Cards finished: {finished}</p>
+                        <ul>
+                            {completed.map((p) => p && (
+                                <li key={p.id}>Card {p.cardNumber}:
+                                {formatDate(p.punchedAt)}</li>
+                                ))}
+                        </ul>
+                        </>
+                        )}
                     {full && (
                         <button type="button" onClick={() => setCardNumber(cardNumber + 1)}>
                             Card full! Start a new one.

@@ -79,13 +79,13 @@ export async function updateHobby(old: Hobby, changes: NewHobby): Promise<void> 
     if (changes.punchImage !== old.punchFile) await tryDeletePhoto(old.punchFile);
 }
 
-export type Punch = { id: number; cardNumber: number; x: number; y: number};
+export type Punch = { id: number; cardNumber: number; x: number; y: number, punchedAt: string};
 
 export async function getPunches(hobbyId: number):
 Promise<Punch[]> {
     const db = await Database.load("sqlite:hobbies.db");
     return db.select<Punch[]>(
-        "SELECT id, card_number AS cardNumber, x, y FROM punches WHERE hobby_id = $1 ORDER BY id",
+        "SELECT id, card_number AS cardNumber, x, y, punched_at AS punchedAt FROM punches WHERE hobby_id = $1 ORDER BY id",
         [hobbyId] 
     );
 }
