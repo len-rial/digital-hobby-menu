@@ -11,6 +11,8 @@ type HobbyRow = {
     details: string;
     image: string;
     tags: string;
+    punch_image: string;
+    punch_goal: number;
 };
 
 async function imageUrl(image: string):
@@ -24,50 +26,55 @@ Promise<string> {
 export async function getHobbies(): Promise<Hobby[]> {
     const db = await Database.load("sqlite:hobbies.db");
     const rows = await db.select<HobbyRow[]>(
-        "SELECT id, title, details, image, tags FROM hobbies ORDER BY id"
+        "SELECT id, title, details, image, tags, punch_image, punch_goal FROM hobbies ORDER BY id"
     );
     return Promise.all(
         rows.map(async (row) => ({
         ...row,
         imageFile: row.image,
+        punchFile: row.punch_image,
+        punchImage: await imageUrl(row.punch_image),
+        punchGoal: row.punch_goal,
         image: await imageUrl(row.image),
         tags: JSON.parse(row.tags) as Tag[],
     }))
     );
 }
 
-export type NewHobby = Pick<Hobby, "title" | "details" | "tags" | "image">;
+export type NewHobby = Pick<Hobby, "title" | "details" | "tags" | "image" | "punchImage" | "punchGoal">;
 
 export async function addHobby(hobby: NewHobby): Promise<void> {
     const db = await Database.load("sqlite:hobbies.db");
     await db.execute(
-        "INSERT INTO hobbies (title, details, image, tags) VALUES ($1, $2, $3, $4)",
-        [hobby.title, hobby.details, hobby.image, JSON.stringify(hobby.tags)]
+        "INSERT INTO hobbies (title, details, image, tags, punch_image, punch_goal) VALUES ($1, $2, $3, $4, $5, $6)",
+        [hobby.title, hobby.details, hobby.image, JSON.stringify(hobby.tags), hobby.punchImage, hobby.punchGoal]
     );
 }
 
-export async function deleteHobby(hobby: Pick<Hobby, "id" | "imageFile">):
+async function tryDeletePhoto(filename: string):
+Promise<void> {
+    try {
+        await deletePhoto(filename);
+    } catch (err) {
+        console.warn("Couldn't delete photo file.", err);
+    }
+}
+
+export async function deleteHobby(hobby: Hobby):
 Promise<void> {
     const db = await Database.load("sqlite:hobbies.db");
     await db.execute(
         "DELETE FROM hobbies WHERE id = $1",
         [hobby.id]
     );
-    try {
-        await deletePhoto(hobby.imageFile);
-    } catch (err) {
-        console.warn("Couldn't delete the photo file!", err);
-    }
+    await tryDeletePhoto(hobby.imageFile);
+    await tryDeletePhoto(hobby.punchFile);
 }
 
 export async function updateHobby(old: Hobby, changes: NewHobby): Promise<void> {
     const db = await Database.load("sqlite:hobbies.db");
-    await db.execute("UPDATE hobbies SET title = $1, details = $2, image = $3, tags = $4 WHERE id = $5", 
-        [changes.title, changes.details, changes.image, JSON.stringify(changes.tags), old.id]);
-    if (changes.image === old.imageFile) return;
-    try {
-        await deletePhoto(old.imageFile);
-    } catch (err) {
-        console.warn("Couldn't delete old photo file.", err);
-    }
+    await db.execute("UPDATE hobbies SET title = $1, details = $2, image = $3, tags = $4, punch_image = $5, punch_goal = $6 WHERE id = $7", 
+        [changes.title, changes.details, changes.image, JSON.stringify(changes.tags), changes.punchImage, changes.punchGoal, old.id]);
+    if (changes.image !== old.imageFile) await tryDeletePhoto(old.imageFile);
+    if (changes.punchImage !== old.punchFile) await tryDeletePhoto(old.punchFile);
 }

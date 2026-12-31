@@ -31,7 +31,24 @@ pub fn run() {
                     '["creative"]');
                 "#,
         kind: MigrationKind::Up,
+    }, Migration {
+        version: 2,
+        description: "add_punch_cards",
+        sql: r#"
+            ALTER TABLE hobbies ADD COLUMN punch_image TEXT NOT NULL DEFAULT '';
+            ALTER TABLE hobbies ADD COLUMN punch_goal INTEGER NOT NULL DEFAULT 8;
+            
+            CREATE TABLE punches (
+                id INTEGER PRIMARY KEY,
+                hobby_id INTEGER NOT NULL REFERENCES hobbies(id) ON DELETE CASCADE,
+                card_number INTEGER NOT NULL,
+                x REAL NOT NULL,
+                y REAL NOT NULL,
+                punched_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+                "#,
+                kind: MigrationKind::Up,                
     }];
+    
     tauri::Builder::default()
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_dialog::init())

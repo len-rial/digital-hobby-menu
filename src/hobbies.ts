@@ -14,6 +14,9 @@ export type Hobby = {
     details: string;
     id: number;
     tags: Tag[];
+    punchFile: string;
+    punchImage: string;
+    punchGoal: number;
 };
 
 export const builtinImages: Record<string, string> = {

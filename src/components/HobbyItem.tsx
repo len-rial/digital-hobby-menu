@@ -9,7 +9,7 @@ import HobbyDialog from "./HobbyDialog";
 type Props = Hobby & { onChanged: () => void };
 
 export default function HobbyItem({onChanged, ...hobby }: Props) {
-    const {id, title, image, imageFile, tags } = hobby;
+    const {title, image, tags } = hobby;
     const [editing, setEditing] = useState(false);
 
     async function handleDelete() {
@@ -20,7 +20,7 @@ export default function HobbyItem({onChanged, ...hobby }: Props) {
                 okLabel: "Delete",
             });
             if (!yes) return;
-            await deleteHobby({ id, imageFile });
+            await deleteHobby(hobby);
             onChanged();
         } catch (err) {
             console.error("Couldn't delete hobby: ", err);
