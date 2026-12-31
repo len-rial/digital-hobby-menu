@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { addPunch, deletePunch, getPunches, type Punch } from "../db";
 import type { Hobby } from "../hobbies";
+import { parseUtc } from "../stats";
 
 type Props = { hobby: Hobby; onClose: () => void; onEdit: () => void };
 
 function formatDate(utc: string) {
-    return new Date(utc.replace(" ", "T") + "Z").toLocaleDateString();
+    return parseUtc(utc).toLocaleDateString();
 }
 
 export default function PunchCardDialog({ hobby, onClose, onEdit }: Props) {

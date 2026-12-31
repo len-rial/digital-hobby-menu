@@ -104,3 +104,13 @@ Promise<void> {
     const db = await Database.load("sqlite:hobbies.db");
     await db.execute("DELETE FROM punches WHERE id = $1", [id]);
 }
+
+export type PunchRecord = {hobbyId: number; cardNumber: number; punchedAt: string};
+
+export async function getAllPunches():
+Promise<PunchRecord[]> {
+    const db = await Database.load("sqlite:hobbies.db");
+    return db.select<PunchRecord[]>(
+        "SELECT hobby_id AS hobbyId, card_number AS cardNumber, punched_at AS punchedAt FROM punches ORDER BY id"
+    );
+}

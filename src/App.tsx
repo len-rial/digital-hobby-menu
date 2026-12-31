@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { getHobbies } from './db';
 import type { Hobby } from './hobbies';
 import heroImg from './assets/yearly_goals.jpg';
+import Stats from './components/Stats';
 
 function App() {
 
@@ -32,6 +33,7 @@ function App() {
           <img src = {heroImg} className="hero-img"></img>
           <h1>Hobby Menu 2027</h1>
         </div>
+        {hobbies && <Stats hobbies={hobbies} />}
         <div className="hobby-grid">
           {error && <p>Couldn't load hobbies... {error}</p>}
           {!error && !hobbies && <p>Loading...</p>}
