@@ -5,12 +5,14 @@ import { Trash2, Pencil } from "lucide-react";
 import { deleteHobby } from "../db";
 import {useState } from "react";
 import HobbyDialog from "./HobbyDialog";
+import PunchCardDialog from './PunchCardDialog';
 
 type Props = Hobby & { onChanged: () => void };
 
 export default function HobbyItem({onChanged, ...hobby }: Props) {
-    const {title, image, tags } = hobby;
+    const {title, image, tags} = hobby;
     const [editing, setEditing] = useState(false);
+    const [punching, setPunching] = useState(false);
 
     async function handleDelete() {
         try {
@@ -30,10 +32,14 @@ export default function HobbyItem({onChanged, ...hobby }: Props) {
     return (
         <>
         <div className = 'hobby-card'>
-            {image
+            
+            <button type="button" className="card-open" onClick={() => setPunching(true)}>
+                {image
             ? <img src={image} className="hobby-card-image" />
             : <div className="hobby-card-image" />}
+            
             <p style = {{fontFamily: "IM Fell English SC", textTransform: 'uppercase', color: '#0f0f0d'}}>{title}</p>
+            </button>
             <div className="card-actions">
                 <button type="button" onClick={handleDelete} aria-label={`Delete ${title}`}>
                     <Trash2 size={16} />
@@ -51,6 +57,12 @@ export default function HobbyItem({onChanged, ...hobby }: Props) {
             </div>
         </div>
         {editing && <HobbyDialog hobby = {hobby} onSaved={onChanged} onClose = {() => setEditing(false)}/>}
-        </>        
-    )
-}
+        {punching && ( 
+            <PunchCardDialog 
+            hobby={hobby} 
+            onClose={() => setPunching(false)} 
+            onEdit={() => {setPunching(false); setEditing(true); }}
+        />        
+    )}
+    </>
+    )}

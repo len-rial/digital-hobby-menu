@@ -269,3 +269,36 @@ button {
   opacity: 1;
 }
 
+.card-open {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.punch-dialog {
+  width: 640px;
+}
+
+.punch-area {
+  position: relative;
+  cursor: pointer;
+}
+
+.punch-area img {
+  display: block;
+  width: 100%;
+}
+
+.punch {
+  position: absolute;
+  width: 12%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #4d4d43;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
