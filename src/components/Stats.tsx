@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { getAllPunches, type PunchRecord } from "../db";
 import type { Hobby } from "../hobbies";
 import { countByDay, currentStreak, finishedCards } from "../stats";
+import YearCalendar from "./YearCalendar";
+
 
 export default function Stats({ hobbies }: { hobbies: Hobby[] }) {
     const [punches, setPunches] = useState<PunchRecord[]>([]);
@@ -14,8 +16,9 @@ export default function Stats({ hobbies }: { hobbies: Hobby[] }) {
     const days = countByDay(punches);
 
     return (
-        <div>
+        <div className="stats">
             {error && <p>Couldn't load your stats: {error}</p>}
+            <YearCalendar counts={days}/>
             <p>Streak: {currentStreak(days)}</p>
             <p>Active days: {days.size}</p>
             {hobbies.map((hobby) => (

@@ -6,6 +6,8 @@ import { getHobbies } from './db';
 import type { Hobby } from './hobbies';
 import heroImg from './assets/yearly_goals.jpg';
 import Stats from './components/Stats';
+import { Routes, Route } from "react-router-dom";
+import NavBar from './components/NavBar';
 
 function App() {
 
@@ -28,24 +30,30 @@ function App() {
 
   return (
     <>
+    <NavBar />
       <section id="center">
-        <div>
-          <img src = {heroImg} className="hero-img"></img>
-          <h1>Hobby Menu 2027</h1>
-        </div>
-        {hobbies && <Stats hobbies={hobbies} />}
-        <div className="hobby-grid">
-          {error && <p>Couldn't load hobbies... {error}</p>}
-          {!error && !hobbies && <p>Loading...</p>}
-          {hobbies?.map((hobby) => (
-            <HobbyItem key={hobby.id} {...hobby} onChanged={refresh} />
-          ))}
-          {hobbies && <AddHobbyCard onSaved = {refresh} />}
-        </div>
-      </section>
-
-      <section id="spacer"></section>
-    </>
+        <Routes>
+          <Route path="/" element = {
+            <>
+            <div>
+              <img src = {heroImg} className="hero-img"></img>
+              <h1>Hobby Menu 2027</h1>
+            </div>
+            {hobbies && <Stats hobbies={hobbies} />}
+            <div className="hobby-grid">
+              {error && <p>Couldn't load hobbies... {error}</p>}
+              {!error && !hobbies && <p>Loading...</p>}
+              {hobbies?.map((hobby) => (
+                <HobbyItem key={hobby.id} {...hobby} onChanged={refresh} />
+              ))}
+              {hobbies && <AddHobbyCard onSaved = {refresh} />}
+            </div>
+            </>
+          } />
+          <Route path="/stats" element={hobbies && <Stats hobbies={hobbies} />} />
+          </Routes>
+        </section>
+        </>
   )
 }
 

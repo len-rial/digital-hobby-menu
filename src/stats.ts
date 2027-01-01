@@ -40,3 +40,13 @@ export function finishedCards(punches: PunchRecord[], goal: number): number {
     const onLatest = punches.filter((p) => p.cardNumber === latest).length;
     return latest - 1 + (onLatest >= goal ? 1 : 0);
 }
+
+export function daysInYear(year: number): Date[] {
+    const days: Date[] = [];
+    const day = new Date(year, 0, 1);
+    while (day.getFullYear() === year) {
+        days.push(new Date(day));
+        day.setDate(day.getDate() + 1);
+    }
+    return days;
+}

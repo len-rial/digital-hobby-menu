@@ -302,3 +302,78 @@ button {
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
+
+.navbar {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 16px;
+}
+
+.navbar a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.navbar a.active {
+  color: var(--text-h);
+  text-decoration: underline;
+}
+
+.stats {
+  width: 100%;
+}
+
+.stats-panel {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 24px;
+  background: #dbdcc5;
+  color: #0f0f0d;
+  border: 1px solid black;
+  border-radius: 8px;
+}
+
+.calendar {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 3px;
+}
+
+.day {
+  aspect-ratio: 1;
+  border-radius: 3px;
+}
+
+.month {
+  font-size: 12px;
+  text-align: left;
+}
+
+.level-0 {background: #c9cab1; }
+.level-1 {background: #519ced; }
+.level-2 {background: #2370cd; }
+.level-3 {background: #0f4a96; }
+.level-4 {background: #0a0840; }
+
+.calendar-header,
+.calendar-footer,
+.calendar-key {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.calendar-header {
+  justify-content: center;
+}
+
+.calendar-footer {
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.calendar-key .day {
+  width: 14px;
+}
